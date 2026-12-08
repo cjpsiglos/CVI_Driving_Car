@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Envs
+.venv/
+venv/
+sdc_env/
+sdc_env38/
+env/
+
+# Secrets
+.env
+.env.local
+
+# Bulk simulator images
+data/IMG/
+IMG/
+*.jpg
+*.jpeg
+*.png
+!steering_hist_before.png
+!steering_hist_after.png
+!training_history.png
+!data/IMG/.gitkeep
+
+# Root recording dumps
+/driving_log.csv
+/IMG/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.xgrok/
+
+*.log
