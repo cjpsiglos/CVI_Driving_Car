@@ -36,4 +36,8 @@ Thumbs.db
 .idea/
 .xgrok/
 
+# Keep local-only (do not push)
+AGENTS.md
+LICENSE
+
 *.log
