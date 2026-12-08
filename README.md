@@ -18,13 +18,7 @@
 | `steering_hist_before.png` / `steering_hist_after.png` | Steering histograms before/after balancing. |
 | `training_history.png` | Loss graph from the last training run. |
 
-Preprocessing in `data_preprocessing.preprocess_image` and `TestSimulation.preProcessing` must stay identical:
 
-- Crop `[60:135, :, :]`
-- RGB → YUV  
-- Gaussian blur `(3, 3)`  
-- Resize **200 × 66**  
-- Divide by **255**
 
 ---
 
@@ -51,13 +45,6 @@ data/
 - `model.h5` saved  
 - `training_history.png` saved  
 
-### Drive (test)
-
-
-**Expected output while driving**
-- `Setting Up ...` then the server listening on port **4567**  
-- `Connected` when the simulator joins  
-- Lines like `throttle, steering, speed` each frame  
 
 ---
 
@@ -102,10 +89,6 @@ Crashes cut recording short, so the merged set is smaller and less varied than a
 - Focus extra recording on corners that fail.
 
 
-### 3. Train / drive mismatch risk
-
-If preprocessing differs between `train.py` and `TestSimulation.py`, the car sees a different image at test time and steering looks random. Both paths use the same crop → YUV → blur → resize → `/255` pipeline.
-
 ---
 
 ## Expected simulation behavior
@@ -126,4 +109,3 @@ If the PC stayed stable and I had enough clean data (both directions, recovery, 
 3. In Autonomous Mode the car completes laps: smooth steering on straights, clear turns on curves, throttle from speed (~`maxSpeed = 10`), no repeated fall-offs.  
 4. Small mistakes self-correct because recovery was in the training set.
 
-That full-lap behavior is the target. On this machine, crashes and smaller samples made that harder to reach; the pipeline is still the same course setup (record → train → autonomous drive).
