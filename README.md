@@ -1,11 +1,4 @@
-# CVI Self-Driving Car (Behavioral Cloning)
-
-End-to-end steering from the front camera (Nvidia PilotNet idea).
-
-**Approach:** drive the Udacity simulator in Training Mode → save center frames + steering → balance / augment / preprocess → train a CNN with MSE → run Autonomous Mode with `TestSimulation.py` predicting steering each frame.
-
-Training uses **center camera + steering only**.
-
+# CVI Self-Driving Car 
 
 ---
 
